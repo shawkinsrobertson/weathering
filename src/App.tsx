@@ -2,6 +2,7 @@ import './App.css';
 import { useState } from 'react';
 import SearchLocations from './components/SearchLocations';
 import CurrentForecast from './components/CurrentForecast';
+import useUnitPreference from './hooks/UnitPreference';
 
 export type Location = {
   name: string;
@@ -15,11 +16,12 @@ export type Location = {
 
 export default function App() {
   const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
+  const { unitPreference } = useUnitPreference();
 
   return (
     <>
     <SearchLocations onSelect={setSelectedLocation} />
-    <CurrentForecast location={selectedLocation}/>
+    <CurrentForecast location={selectedLocation} unitPreference={unitPreference}/>
     </>
   )
 }
