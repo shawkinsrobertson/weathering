@@ -14,6 +14,14 @@ export function secondsToHrMin(day: number | undefined, seconds?: Float32Array |
     return `${hours}h ${minutes}m`;
 }
 
+export function determineMoonPhase() {
+    //get today's index and yesterday's
+    //is today 0 or 1? 'new' or 'full'
+    //is today 0.25 or 0.75? 'first quarter' or 'last quarter'
+    // otherwise, if today < 0.25 'crescent', > 0.5 'gibbeous'; yesterday < today 'waxing'; yesterday > today 'waning'
+    //return string with phase
+}
+
 export function round(value: number, decimals = 0): number {
     const factor = 10 ** decimals;
     return Math.round(value * factor) / factor;

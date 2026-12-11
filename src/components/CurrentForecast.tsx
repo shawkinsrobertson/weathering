@@ -12,7 +12,11 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
         location? {latitude: location.latitude, longitude: location.longitude} : null);
 
     const today: number | undefined = weatherData?.current.is_day;
-    const daylightString = secondsToHrMin(today, weatherData?.daily.daylight_duration)
+    const daylightString = secondsToHrMin(today, weatherData?.daily.daylight_duration);
+    const moonPhase =
+  today !== undefined
+    ? weatherData?.daily.moon_phase?.[today]
+    : undefined;
 
     if(!location) return <p>Search for a location</p>;
     if(loading) return <p>Loading...</p>; //consider returning skeleton
@@ -76,11 +80,12 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
             <div className='forecast card moon-info'>
                 <span className='forecast-card-label'>Moon</span>
                 <div id='rise-to-set-spread'>
+                    <p className='moon-phase'>{moonPhase ?? 'N/A'}</p>
                     <div className='moonrise-moonset'>
                         <p>{today !== undefined ? weatherData.daily.moonrise[today]?.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : 'N/A'}</p>
                     </div>
                     <hr className='dash'></hr>
-                    <div className='sunrise-sunset'>
+                    <div className='moonrise-moonset'>
                         <p>{today !== undefined ? weatherData.daily.moonset[today]?.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : 'N/A'}</p>
                     </div>
                 </div>
