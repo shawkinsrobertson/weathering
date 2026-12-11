@@ -1,6 +1,6 @@
 import useWeatherData from "../hooks/WeatherData";
 import type { Location } from '../App';
-import { celsiusToFahrenheit, kphToMph, formatTemperature, formatWindSpeed } from "../utils/UnitConversions";
+import { celsiusToFahrenheit, kphToMph, formatTemperature, formatWindSpeed, secondsToHrMin } from "../utils/UnitConversions";
 
 type Props = {
     location: Location | null;
@@ -10,6 +10,9 @@ type Props = {
 export default function CurrentForecast({ location, unitPreference }: Props) {
     const { weatherData, loading, error } = useWeatherData(
         location? {latitude: location.latitude, longitude: location.longitude} : null);
+
+    const today: number | undefined = weatherData?.current.is_day;
+    const daylightString = secondsToHrMin(today, weatherData?.daily.daylight_duration)
 
     if(!location) return <p>Search for a location</p>;
     if(loading) return <p>Loading...</p>; //consider returning skeleton
@@ -47,6 +50,7 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
 
 
     return (
+        <>
         <section>
             <h2 className='location-name'>{location.name}, {location.admin1}</h2>
             <p>{location.admin2}, {location.country}</p>
@@ -55,6 +59,34 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
             <p className='wind-speed'>{currentWind(unitPreference).windSpeed}</p>
             <p className='wind-gusts'>{currentWind(unitPreference).windGusts}</p>
         </section>
+        <section>
+            <div className='forecast card sun-and-day'>
+                <span className='forecast-card-label'>Sun</span>
+                <div id='rise-to-set-spread'>
+                    <div className='sunrise-sunset'>
+                        <p>{today !== undefined ? weatherData.daily.sunrise[today]?.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : 'N/A'}</p>
+                    </div>
+                    <hr className='dash'></hr>
+                    <div className='sunrise-sunset'>
+                        <p>{today !== undefined ? weatherData.daily.sunset[today]?.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : 'N/A'}</p>
+                    </div>
+                </div>
+                <p className='daylight-hours'>{daylightString}</p>
+            </div>
+            <div className='forecast card moon-info'>
+                <span className='forecast-card-label'>Moon</span>
+                <div id='rise-to-set-spread'>
+                    <div className='moonrise-moonset'>
+                        <p>{today !== undefined ? weatherData.daily.moonrise[today]?.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : 'N/A'}</p>
+                    </div>
+                    <hr className='dash'></hr>
+                    <div className='sunrise-sunset'>
+                        <p>{today !== undefined ? weatherData.daily.moonset[today]?.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : 'N/A'}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </>
     );
 }
 

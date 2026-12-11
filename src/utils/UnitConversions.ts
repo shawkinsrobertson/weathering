@@ -6,6 +6,14 @@ export function kphToMph(kph: number): number {
     return kph * 0.621371;
 }
 
+export function secondsToHrMin(day: number | undefined, seconds?: Float32Array | null): string {
+    if (day === undefined || !seconds?.length) return 'N/A';
+    const totalSeconds = seconds[day];
+    const hours = Math.trunc(totalSeconds / 3600);
+    const minutes = Math.trunc((totalSeconds % 3600) / 60);
+    return `${hours}h ${minutes}m`;
+}
+
 export function round(value: number, decimals = 0): number {
     const factor = 10 ** decimals;
     return Math.round(value * factor) / factor;
