@@ -14,12 +14,36 @@ export function secondsToHrMin(day: number | undefined, seconds?: Float32Array |
     return `${hours}h ${minutes}m`;
 }
 
-export function determineMoonPhase() {
-    //get today's index and yesterday's
-    //is today 0 or 1? 'new' or 'full'
-    //is today 0.25 or 0.75? 'first quarter' or 'last quarter'
-    // otherwise, if today < 0.25 'crescent', > 0.5 'gibbeous'; yesterday < today 'waxing'; yesterday > today 'waning'
-    //return string with phase
+export function determineMoonPhase(yesterday: number, today: number): string {
+    let transition;
+    let otherPhase;
+    if(yesterday === undefined || today === undefined) return 'N/A';
+    if(today === 0) return `new`;
+    if(today === 1) return `full`;
+    if(today === 0.25) return 'first quarter';
+    if(today === 0.75) return 'last quarter';
+    if(today < 0.25 && today > 0) {
+        otherPhase = 'crescent';
+    } else if(today > 0.5 && today < 1) {
+        otherPhase = 'gibbeous';
+    };
+
+    if(yesterday < today) {
+        transition = 'waxing';
+    } else {
+        transition = 'waning'
+    };
+    return `${transition} ${otherPhase}`;
+}
+
+export function mmToInches(mm: number): number {
+    return mm * 0.0393701;
+};
+
+export function formatPrecipitation(mm: number, unitPreference: "metric" | "imperial"): string {
+    const value = unitPreference === "imperial" ? mmToInches(mm) : mm;
+    const unit = unitPreference === "imperial" ? "in" : "mm";
+    return `${round(value, 2)} ${unit}`;
 }
 
 export function round(value: number, decimals = 0): number {

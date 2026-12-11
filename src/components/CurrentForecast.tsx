@@ -1,11 +1,17 @@
 import useWeatherData from "../hooks/WeatherData";
 import type { Location } from '../App';
-import { celsiusToFahrenheit, kphToMph, formatTemperature, formatWindSpeed, secondsToHrMin } from "../utils/UnitConversions";
+import './CurrentForecast.css';
+import { celsiusToFahrenheit, kphToMph, formatTemperature, formatWindSpeed, secondsToHrMin, determineMoonPhase } from "../utils/UnitConversions";
+import { weatherCodes } from "../utils/WeatherCodes";
+import type { WeatherCode } from "../utils/WeatherCodes";
+import { WiSunrise, WiMoonrise, WiSunset, WiMoonset } from 'weather-icons-react';
 
 type Props = {
     location: Location | null;
     unitPreference: "metric" | "imperial";
 };
+
+//primary forecast card: location, icon + description, high/low, if precip, the current hour's precip percentage
 
 export default function CurrentForecast({ location, unitPreference }: Props) {
     const { weatherData, loading, error } = useWeatherData(
@@ -13,10 +19,19 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
 
     const today: number | undefined = weatherData?.current.is_day;
     const daylightString = secondsToHrMin(today, weatherData?.daily.daylight_duration);
-    const moonPhase =
+    const moonPhaseYesterday: number | undefined =
+  today !== undefined
+    ? weatherData?.daily.moon_phase?.[today - 1]
+    : undefined;
+    const moonPhaseToday: number | undefined =
   today !== undefined
     ? weatherData?.daily.moon_phase?.[today]
     : undefined;
+    const weatherCode = weatherData?.hourly.weather_code?.[0];
+    const weather: WeatherCode | undefined = weatherCode != null
+        ? weatherCodes.find(({code}) => code === weatherCode)
+        : undefined;
+    const WeatherIcon = weather?.icon;
 
     if(!location) return <p>Search for a location</p>;
     if(loading) return <p>Loading...</p>; //consider returning skeleton
@@ -56,39 +71,53 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
     return (
         <>
         <section>
+            <div className='current-forecast-main'>
             <h2 className='location-name'>{location.name}, {location.admin1}</h2>
             <p>{location.admin2}, {location.country}</p>
-            <p className='current-temp'>{currentTemp(unitPreference).temp}</p>
-            <p className='feels-like'>{currentTemp(unitPreference).feelsLike}</p>
-            <p className='wind-speed'>{currentWind(unitPreference).windSpeed}</p>
-            <p className='wind-gusts'>{currentWind(unitPreference).windGusts}</p>
-        </section>
-        <section>
-            <div className='forecast card sun-and-day'>
+            {WeatherIcon ? <WeatherIcon size={88} color='#ccc' /> : null}
+            <p className='weather-description'>{weather? weather?.description : 'N/A'}</p>
+            </div>
+            <div className='secondary-stat-cards'>
+                <div className='forecast-card temp-and-feels-like'>
+                    <span className='forecast-card-label'>Temp</span>                
+                    <p className='stat-emphasis current-temp'>{currentTemp(unitPreference).temp}</p>
+                    <p className='feels-like'>Feels like {currentTemp(unitPreference).feelsLike}</p>
+                </div>
+                <div className='forecast-card wind-and-gusts'>
+                    <span className='forecast-card-label'>Wind</span>                
+                    <p className='stat-emphasis wind-speed'>{currentWind(unitPreference).windSpeed}</p>
+                    <p className='wind-gusts'>Gusts up to {currentWind(unitPreference).windGusts}</p>
+                </div>
+            <div className='forecast-card sun-and-day'>
                 <span className='forecast-card-label'>Sun</span>
-                <div id='rise-to-set-spread'>
+                <div className='rise-to-set-spread'>
                     <div className='sunrise-sunset'>
                         <p>{today !== undefined ? weatherData.daily.sunrise[today]?.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : 'N/A'}</p>
+                         <WiSunrise size={30} color='#ccc' />
                     </div>
                     <hr className='dash'></hr>
                     <div className='sunrise-sunset'>
                         <p>{today !== undefined ? weatherData.daily.sunset[today]?.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : 'N/A'}</p>
+                        <WiSunset size={30} color='#ccc' />
                     </div>
                 </div>
                 <p className='daylight-hours'>{daylightString}</p>
             </div>
-            <div className='forecast card moon-info'>
+            <div className='forecast-card moon-info'>
                 <span className='forecast-card-label'>Moon</span>
-                <div id='rise-to-set-spread'>
-                    <p className='moon-phase'>{moonPhase ?? 'N/A'}</p>
+                <div className='rise-to-set-spread'>
                     <div className='moonrise-moonset'>
                         <p>{today !== undefined ? weatherData.daily.moonrise[today]?.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : 'N/A'}</p>
+                        <WiMoonrise size={30} color='#ccc' />
                     </div>
                     <hr className='dash'></hr>
                     <div className='moonrise-moonset'>
                         <p>{today !== undefined ? weatherData.daily.moonset[today]?.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : 'N/A'}</p>
+                        <WiMoonset size={30} color='#ccc' />
                     </div>
                 </div>
+                    <p className='moon-phase'>{moonPhaseYesterday !== undefined && moonPhaseToday !== undefined ? determineMoonPhase(moonPhaseYesterday, moonPhaseToday) : 'N/A'}</p>
+            </div>
             </div>
         </section>
         </>

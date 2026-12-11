@@ -54,6 +54,7 @@ function buildWeatherData(response: ForecastResponse) {
 			temperature_180m: hourly.variables(10)!.valuesArray(),
 			uv_index: hourly.variables(11)!.valuesArray(),
 			is_day: hourly.variables(12)!.valuesArray(),
+			weather_code: hourly.variables(13)!.valuesArray(),
 		},
 		daily: {
 			time: Array.from(
@@ -120,7 +121,7 @@ export default function useWeatherData(coordinates: Coordinates | null) {
 					longitude,
 					timezone: "auto",
 					daily: ["temperature_2m_max", "temperature_2m_min", "uv_index_max", "wind_speed_10m_max", "wind_gusts_10m_max", "wind_direction_10m_dominant", "sunrise", "sunset", "daylight_duration", "moonrise", "moonset", "moon_phase", "precipitation_sum"],
-					hourly: ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "apparent_temperature", "precipitation_probability", "precipitation", "visibility", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "temperature_180m", "uv_index", "is_day"],
+					hourly: ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "apparent_temperature", "precipitation_probability", "precipitation", "visibility", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "temperature_180m", "uv_index", "is_day", "weather_code"],
 					models: "best_match",
 					current: ["temperature_2m", "relative_humidity_2m", "apparent_temperature", "is_day", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "precipitation"],
 				};
