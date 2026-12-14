@@ -120,6 +120,7 @@ export default function useWeatherData(coordinates: Coordinates | null) {
 					latitude,
 					longitude,
 					timezone: "auto",
+					forecast_days: 14,
 					daily: ["temperature_2m_max", "temperature_2m_min", "uv_index_max", "wind_speed_10m_max", "wind_gusts_10m_max", "wind_direction_10m_dominant", "sunrise", "sunset", "daylight_duration", "moonrise", "moonset", "moon_phase", "precipitation_sum"],
 					hourly: ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "apparent_temperature", "precipitation_probability", "precipitation", "visibility", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "temperature_180m", "uv_index", "is_day", "weather_code"],
 					models: "best_match",

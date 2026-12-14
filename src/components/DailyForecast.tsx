@@ -1,5 +1,3 @@
-//daily forecast component that displays the daily forecast for the next 7 days, including the date, weather icon, high and low temperatures, and precipitation percentage. Map over days and create a card for each day. Each card should have a short date, weather icon, high and low temps, and precip percentages. Section should have an h2 title that says 'next seven days'.
-
 import useWeatherData from "../hooks/WeatherData";
 import type { Location } from '../App';
 import './DailyForecast.css';
@@ -24,7 +22,15 @@ export default function DailyForecast({ location, unitPreference }: Props) {
     if(error) return <p>Trouble loading the forecast: {error.message}</p>;
     if(!weatherData) return <p>There's no forecast currently available for this area.</p>
 
-    const dailyForecast = weatherData?.daily.time?.map((date, index) => {
+    const today: Date | undefined = weatherData?.current.time;
+
+    const dailyForecast = weatherData?.daily.time?.filter((date) => {
+        if (!today) return false;
+
+        const dateOnly = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+        const todayOnly = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
+        return dateOnly >= todayOnly;
+    }).map((date, index) => {
         const weatherCode = weatherData?.hourly.weather_code?.[index];
         const weather: WeatherCode | undefined = weatherCode != null
             ? weatherCodes.find(({code}) => code === weatherCode)
@@ -49,13 +55,19 @@ export default function DailyForecast({ location, unitPreference }: Props) {
             <div key={index} className='daily-forecast-wrapper'>
                 <button key={index} className='daily-forecast-card' onClick={() => {expandSelectedDay(index)}}>
                     <div className='daily-date-icon-description'>
-                        <p className='daily-forecast-date'>{date.toLocaleDateString(undefined, { weekday: 'short', month: 'numeric', day: 'numeric' })}</p>
+                        <p className='daily-forecast-date'>{date.toLocaleDateString(undefined, { weekday: 'short', month: 'numeric', day: 'numeric', timeZone: 'UTC' })}</p>
                         {WeatherIcon ? <WeatherIcon size={48} color='#ccc' /> : null}
                         <p className='daily-forecast-description'>{weather? weather?.description : 'N/A'}</p>
                     </div>
                     <p className='daily-forecast-high-low'>{highTemp} / {lowTemp}</p>
                 </button>
-               { selectedDay === index && <HourlyForecast location={location} unitPreference={unitPreference} aria-hidden={selectedDay !== index} aria-controls={`hourly-forecast-${index}`} /> }
+               {selectedDay === index && (
+                    <HourlyForecast
+                        location={location}
+                        unitPreference={unitPreference}
+                        day={date}
+                    />
+                )}
             </div>
         );
     });

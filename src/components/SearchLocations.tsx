@@ -1,6 +1,7 @@
 import { locationSearch } from "../hooks/LocationSearch";
 import { useState } from 'react';
 import type { Location } from '../App';
+import './SearchLocations.css';
 
 type Props = {
     onSelect: (location: Location) => void;
@@ -22,12 +23,15 @@ export default function SearchLocations({ onSelect }: Props) {
 
     return (
         <>
-            <input 
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder='search for a location'
-            />
-            <button onClick={handleSearch}>Search</button>
+        <section id='search'>
+            <div className='search-controls'>
+                <input 
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder='search for a location'
+                />
+                <button type="button" className="search-button" onClick={handleSearch}>Search</button>
+            </div>
             {results.map((location) => (
                 <button
                 key={`${location.name}-${location.latitude}-${location.longitude}`}
@@ -36,6 +40,7 @@ export default function SearchLocations({ onSelect }: Props) {
                     <p>{location.name}, {location.admin1}</p>
                     <p>{location.admin2}, {location.country}</p></button>
             ))}
+        </section>
         </>
     );
 }

@@ -4,6 +4,7 @@ import SearchLocations from './components/SearchLocations';
 import CurrentForecast from './components/CurrentForecast';
 import useUnitPreference from './hooks/UnitPreference';
 import DailyForecast from './components/DailyForecast';
+import UnitToggle from './components/UnitToggle';
 
 export type Location = {
   name: string;
@@ -17,11 +18,17 @@ export type Location = {
 
 export default function App() {
   const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
-  const { unitPreference } = useUnitPreference();
+  const { unitPreference, toggleUnitPreference } = useUnitPreference();
 
   return (
     <>
-    <SearchLocations onSelect={setSelectedLocation} />
+    <div className="top-controls">
+      <SearchLocations onSelect={setSelectedLocation} />
+      <UnitToggle
+        unitPreference={unitPreference}
+        onToggle={toggleUnitPreference}
+      />
+    </div>
     <CurrentForecast location={selectedLocation} unitPreference={unitPreference}/>
     <DailyForecast location={selectedLocation} unitPreference={unitPreference}/>
     </>

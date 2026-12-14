@@ -17,26 +17,34 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
     const { weatherData, loading, error } = useWeatherData(
         location? {latitude: location.latitude, longitude: location.longitude} : null);
 
-    const today: number | undefined = weatherData?.current.is_day;
+    const today: number | undefined = 0;
     const daylightString = secondsToHrMin(today, weatherData?.daily.daylight_duration);
     const moonPhaseYesterday: number | undefined =
   today !== undefined
-    ? weatherData?.daily.moon_phase?.[today - 1]
+    ? weatherData?.daily.moon_phase?.[today]
     : undefined;
     const moonPhaseToday: number | undefined =
   today !== undefined
     ? weatherData?.daily.moon_phase?.[today]
     : undefined;
-    const weatherCode = weatherData?.hourly.weather_code?.[0];
+    if(!location) return <p>Search for a location</p>;
+    if(loading) return <p>Loading...</p>; //consider returning skeleton
+    if(error) return <p>Trouble loading the forecast: {error.message}</p>;
+    if(!weatherData) return <p>There's no forecast currently available for this area.</p>;
+
+    const currentHourIndex = weatherData.hourly.time.findIndex((time) =>
+        time.getUTCFullYear() === weatherData.current.time.getUTCFullYear()
+        && time.getUTCMonth() === weatherData.current.time.getUTCMonth()
+        && time.getUTCDate() === weatherData.current.time.getUTCDate()
+        && time.getUTCHours() === weatherData.current.time.getUTCHours()
+    );
+    const weatherCode = currentHourIndex >= 0
+        ? weatherData.hourly.weather_code?.[currentHourIndex]
+        : undefined;
     const weather: WeatherCode | undefined = weatherCode != null
         ? weatherCodes.find(({code}) => code === weatherCode)
         : undefined;
     const WeatherIcon = weather?.icon;
-
-    if(!location) return <p>Search for a location</p>;
-    if(loading) return <p>Loading...</p>; //consider returning skeleton
-    if(error) return <p>Trouble loading the forecast: {error.message}</p>;
-    if(!weatherData) return <p>There's no forecast currently available for this area.</p>
 
     //take all units, pass through unit conversion helpers, round, add units designation
     //temp, feels like
@@ -64,19 +72,58 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
         };
         return windAndGusts;
     }
-    //dew point
-    //time 12/24h
 
+    const precipPercentage = currentHourIndex >= 0
+        ? weatherData.hourly.precipitation_probability?.[currentHourIndex]
+        : undefined;
+    
+    const humidity: number | undefined = weatherData.current?.relative_humidity_2m;
+    const dewpointCelsius = currentHourIndex >= 0
+        ? weatherData.hourly.dew_point_2m?.[currentHourIndex]
+        : undefined;
+    const dewpoint = dewpointCelsius != null
+        ? formatTemperature(dewpointCelsius, unitPreference)
+        : 'N/A';
+    const highTempCelsius = weatherData.daily.temperature_2m_max?.[today];
+    const lowTempCelsius = weatherData.daily.temperature_2m_min?.[today];
+    const highTemperature = highTempCelsius != null ? formatTemperature(highTempCelsius, unitPreference) : 'N/A';
+    const lowTemperature = lowTempCelsius != null ? formatTemperature(lowTempCelsius, unitPreference) : 'N/A';
 
     return (
         <>
-        <section>
-            <div className='current-forecast-main'>
-            <h2 className='location-name'>{location.name}, {location.admin1}</h2>
-            <p>{location.admin2}, {location.country}</p>
-            {WeatherIcon ? <WeatherIcon size={88} color='#ccc' /> : null}
-            <p className='weather-description'>{weather? weather?.description : 'N/A'}</p>
+        <section className='primary-weather-card'>
+            <div className='location-and-temp'>
+                <div className='current-forecast-location'>
+                    <h2 className='location-name'>{location.name}, {location.admin1}</h2>
+                    <p>{location.admin2}, {location.country}</p>
+                    <div className='hi-lo-temp'>
+                        <p><span className='bold-label'>hi:</span> {highTemperature}</p>
+                        <p><span className='bold-label'>lo:</span> {lowTemperature}</p>
+                    </div>
+                </div>
+                <div className='weather-and-precip'>
+                    <div className='weather-detail'>
+                        {WeatherIcon ? (
+                            <div className='main-weather-icon'>
+                                <WeatherIcon size={64} color='#ccc' />
+                            </div>
+                        ) : null}
+                        <p className='current-precip-percentage'>
+                            {precipPercentage != null && precipPercentage > 0
+                                ? `${Math.round(precipPercentage)}%${weather?.description ? ` ${weather.description}` : ''}`
+                                : '0%'}
+                        </p>
+                    </div>
+                </div>
             </div>
+            <div className='temp-humidity-dewpoint'>
+                <div className='humidity-dewpoint'>
+                    <p><span className='bold-label'>humidity:</span> {humidity}%</p>
+                    <p><span className='bold-label'>dewpoint:</span> {dewpoint}</p>
+                </div>
+            </div>
+        </section>
+        <section className='secondary-weather-cards'>
             <div className='secondary-stat-cards'>
                 <div className='forecast-card temp-and-feels-like'>
                     <span className='forecast-card-label'>Temp</span>                
