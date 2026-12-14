@@ -31,6 +31,7 @@ export default function App() {
     </div>
     <CurrentForecast location={selectedLocation} unitPreference={unitPreference}/>
     <DailyForecast location={selectedLocation} unitPreference={unitPreference}/>
+    <p>Forecast data from <a href='https://open-meteo.com/'>Open-Meteo</a></p>
     </>
   )
 }
