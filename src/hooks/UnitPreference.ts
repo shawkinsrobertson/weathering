@@ -1,14 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 export default function useUnitPreference() {
-    const [unitPreference, setUnitPreference] = useState<"metric" | "imperial">("metric");
-
-    useEffect(() => {
+    const [unitPreference, setUnitPreference] = useState<"metric" | "imperial">(() => {
         const storedPreference = localStorage.getItem("unitPreference");
         if (storedPreference === "metric" || storedPreference === "imperial") {
-            setUnitPreference(storedPreference);
+            return storedPreference;
         }
-    }, []);
+        return "metric";
+    });
 
     const toggleUnitPreference = () => {
         const newPreference = unitPreference === "metric" ? "imperial" : "metric";

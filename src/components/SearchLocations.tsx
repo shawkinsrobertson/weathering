@@ -32,14 +32,22 @@ export default function SearchLocations({ onSelect }: Props) {
                 />
                 <button type="button" className="search-button" onClick={handleSearch}>Search</button>
             </div>
-            {results.map((location) => (
-                <button
-                key={`${location.name}-${location.latitude}-${location.longitude}`}
-                onClick={() => handleSelect(location)}
-                >
-                    <p>{location.name}, {location.admin1}</p>
-                    <p>{location.admin2}, {location.country}</p></button>
-            ))}
+            {results.length > 0 && (
+                <ul className='search-results'>
+                    {results.map((location) => (
+                        <li key={`${location.name}-${location.latitude}-${location.longitude}`}>
+                            <button
+                                type="button"
+                                className="location-result"
+                                onClick={() => handleSelect(location)}
+                            >
+                                <span>{location.name}, {location.admin1}</span>
+                                <span>{location.admin2}, {location.country}</span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </section>
         </>
     );
