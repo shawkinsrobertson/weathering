@@ -2,7 +2,7 @@
 
 A responsive weather forecast app for searching locations and viewing current, hourly, and daily weather conditions.
 
-Screenshots (2)
+Screenshots
 
 ![Location search results](public/screenshots/search-results.png)
 
