@@ -39,6 +39,7 @@
 .daily-forecast-card {
     box-sizing: border-box;
     background-color: var(--bg);
+    color: inherit;
     display: flex;
     justify-content: space-between;
     align-items: center;

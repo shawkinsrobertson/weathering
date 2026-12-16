@@ -10,15 +10,18 @@ type Props = {
 export default function SearchLocations({ onSelect }: Props) {
     const [query, setQuery] = useState('');
     const [results, setResults] = useState<Location[]>([]);
+    const [hasSearched, setHasSearched] = useState(false);
 
     async function handleSearch() {
         const data = await locationSearch(query);
         setResults(data.results ?? []);
+        setHasSearched(true);
     };
 
     function handleSelect(location: Location) {
         onSelect(location);
         setResults([]);
+        setHasSearched(false);
     }
 
     return (
@@ -47,6 +50,15 @@ export default function SearchLocations({ onSelect }: Props) {
                         </li>
                     ))}
                 </ul>
+            )}
+            {hasSearched && results.length === 0 && (
+                <div className='search-empty' role='status'>
+                    <p>No locations found. Try adjusting your search:</p>
+                    <ul>
+                        <li>Enter at least two characters. </li>
+                        <li>Add a country or state/region after a comma such as “Paris, France” or “Los Angeles, California”.</li>
+                    </ul>
+                </div>
             )}
         </section>
         </>

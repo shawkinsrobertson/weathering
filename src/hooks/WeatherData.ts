@@ -31,6 +31,9 @@ function buildWeatherData(response: ForecastResponse) {
 			wind_direction_10m: current.variables(5)!.value(),
 			wind_gusts_10m: current.variables(6)!.value(),
 			precipitation: current.variables(7)!.value(),
+			rain: current.variables(8)!.valuesArray(),
+			showers: current.variables(9)!.valuesArray(),
+			snowfall: current.variables(10)!.valuesArray(),
 			
 		},
 		hourly: {
@@ -55,6 +58,9 @@ function buildWeatherData(response: ForecastResponse) {
 			uv_index: hourly.variables(11)!.valuesArray(),
 			is_day: hourly.variables(12)!.valuesArray(),
 			weather_code: hourly.variables(13)!.valuesArray(),
+			rain: current.variables(14)!.valuesArray(),
+			showers: current.variables(15)!.valuesArray(),
+			snowfall: current.variables(16)!.valuesArray(),
 		},
 		daily: {
 			time: Array.from(
@@ -122,9 +128,9 @@ export default function useWeatherData(coordinates: Coordinates | null) {
 					timezone: "auto",
 					forecast_days: 14,
 					daily: ["temperature_2m_max", "temperature_2m_min", "uv_index_max", "wind_speed_10m_max", "wind_gusts_10m_max", "wind_direction_10m_dominant", "sunrise", "sunset", "daylight_duration", "moonrise", "moonset", "moon_phase", "precipitation_sum"],
-					hourly: ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "apparent_temperature", "precipitation_probability", "precipitation", "visibility", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "temperature_180m", "uv_index", "is_day", "weather_code"],
+					hourly: ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "apparent_temperature", "precipitation_probability", "precipitation", "visibility", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "temperature_180m", "uv_index", "is_day", "weather_code", "rain", "showers", "snowfall"],
 					models: "best_match",
-					current: ["temperature_2m", "relative_humidity_2m", "apparent_temperature", "is_day", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "precipitation"],
+					current: ["temperature_2m", "relative_humidity_2m", "apparent_temperature", "is_day", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "precipitation", "rain", "showers", "snowfall"],
 				};
 				const responses = await fetchWeatherApi(
 					"https://api.open-meteo.com/v1/forecast",

@@ -28,11 +28,13 @@ input {
     min-width: 250px;
 }
 
-button {
+.search-controls button {
     flex: 0;
     border-radius: 0.5rem;
     border: none;
     min-width: 100px;
+    background-color: #ccc;
+    color: var(--bg);
 }
 
 .search-button {
@@ -53,6 +55,29 @@ button {
 
 .search-results li {
     width: 100%;
+}
+
+.search-empty {
+    padding: 0.75rem;
+    border: 0.5px solid #ccc;
+    border-radius: 0.5rem;
+}
+
+.search-empty p {
+    margin: 0 0 0.5rem;
+    text-align: left;
+}
+
+.search-empty ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.search-empty li {
+    font-size: 0.9rem;
+    font-weight: 400;
+    list-style: none;
+    text-align: left;
 }
 
 .location-result {
