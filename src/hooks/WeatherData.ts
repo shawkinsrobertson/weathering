@@ -99,6 +99,7 @@ function buildWeatherData(response: ForecastResponse) {
 			}),
 			moon_phase: daily.variables(11)!.valuesArray(),
 			precipitation_sum: daily.variables(12)!.valuesArray(),
+			weather_code: daily.variables(13)!.valuesArray(),
 		},
 	};
 }
@@ -127,7 +128,7 @@ export default function useWeatherData(coordinates: Coordinates | null) {
 					longitude,
 					timezone: "auto",
 					forecast_days: 14,
-					daily: ["temperature_2m_max", "temperature_2m_min", "uv_index_max", "wind_speed_10m_max", "wind_gusts_10m_max", "wind_direction_10m_dominant", "sunrise", "sunset", "daylight_duration", "moonrise", "moonset", "moon_phase", "precipitation_sum"],
+					daily: ["temperature_2m_max", "temperature_2m_min", "uv_index_max", "wind_speed_10m_max", "wind_gusts_10m_max", "wind_direction_10m_dominant", "sunrise", "sunset", "daylight_duration", "moonrise", "moonset", "moon_phase", "precipitation_sum", "weather_code"],
 					hourly: ["temperature_2m", "relative_humidity_2m", "dew_point_2m", "apparent_temperature", "precipitation_probability", "precipitation", "visibility", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "temperature_180m", "uv_index", "is_day", "weather_code", "rain", "showers", "snowfall"],
 					models: "best_match",
 					current: ["temperature_2m", "relative_humidity_2m", "apparent_temperature", "is_day", "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "precipitation", "rain", "showers", "snowfall"],

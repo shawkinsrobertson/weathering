@@ -29,4 +29,20 @@ declare module "weather-icons-react" {
 	export const WiSunset: import("react").ComponentType<WeatherIconProps>;
 	export const WiMoonrise: import("react").ComponentType<WeatherIconProps>;
 	export const WiMoonset: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightAltCloudy: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightAltPartlyCloudy: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightClear: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightCloudy: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightFog: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightHail: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightRain: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightRainMix: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightRainWind: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightShowers: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightSleet: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightSnow: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightSnowWind: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightSprinkle: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightStormShowers: import("react").ComponentType<WeatherIconProps>;
+	export const WiNightThunderstorm: import("react").ComponentType<WeatherIconProps>;
 }

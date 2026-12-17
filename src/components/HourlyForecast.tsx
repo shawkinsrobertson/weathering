@@ -1,10 +1,8 @@
-//hourly forecast component that displays icon, description, temperature, and precipitation percentage for each hour of the day, starting with the current hour. Cards should be scrollable horizontally. This component will expand from the Daily Forecast component when a user clicks on a day. The component should have an h3 title that says 'hourly forecast'.
-
 import useWeatherData from "../hooks/WeatherData";
 import type { Location } from '../App';
 import './HourlyForecast.css';
 import { formatTemperature } from "../utils/UnitConversions";
-import { weatherCodes } from "../utils/WeatherCodes";
+import { getWeatherCode } from "../utils/WeatherCodes";
 import type { WeatherCode } from "../utils/WeatherCodes";
 
 type Props = {
@@ -39,9 +37,8 @@ export default function HourlyForecast({ location, unitPreference, day }: Props)
         })
         .map(({ time, index }) => {
             const weatherCode = weatherData.hourly.weather_code?.[index];
-            const weather: WeatherCode | undefined = weatherCode != null
-                ? weatherCodes.find(({ code }) => code === weatherCode)
-                : undefined;
+            const isDay = weatherData.hourly.is_day?.[index];
+            const weather: WeatherCode | undefined = getWeatherCode(weatherCode, isDay);
             const WeatherIcon = weather?.icon;
             const precipitationProbability = weatherData.hourly.precipitation_probability?.[index];
             const precipPercentage = precipitationProbability != null && precipitationProbability > 0

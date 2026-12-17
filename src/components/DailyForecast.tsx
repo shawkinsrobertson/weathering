@@ -2,7 +2,7 @@ import useWeatherData from "../hooks/WeatherData";
 import type { Location } from '../App';
 import './DailyForecast.css';
 import { formatTemperature, } from "../utils/UnitConversions";
-import { weatherCodes } from "../utils/WeatherCodes";
+import { getWeatherCode } from "../utils/WeatherCodes";
 import type { WeatherCode } from "../utils/WeatherCodes";
 import HourlyForecast from "./HourlyForecast";
 import { useState } from "react";
@@ -31,10 +31,8 @@ export default function DailyForecast({ location, unitPreference }: Props) {
         const todayOnly = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
         return dateOnly >= todayOnly;
     }).map((date, index) => {
-        const weatherCode = weatherData?.hourly.weather_code?.[index];
-        const weather: WeatherCode | undefined = weatherCode != null
-            ? weatherCodes.find(({code}) => code === weatherCode)
-            : undefined;
+        const weatherCode = weatherData?.daily.weather_code?.[index];
+        const weather: WeatherCode | undefined = getWeatherCode(weatherCode, 1);
         const WeatherIcon = weather?.icon;
     
 

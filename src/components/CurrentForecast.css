@@ -10,6 +10,7 @@ main {
 }
 
 .primary-weather-card {
+    box-sizing: border-box;
     width: 100%;
     margin: 0 auto;
     max-width: 600px;
@@ -148,4 +149,25 @@ main {
 
 .bold-label {
     font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .primary-weather-card {
+        flex-direction: column;
+        justify-content: center;
+    }
+    .location-and-temp, .weather-and-precip {
+        flex-direction: column;
+        justify-content: center;
+    }
+    .current-forecast-location {
+        justify-content: center;
+        text-align: center;
+    }
+    .location-and-temp, .weather-and-precip, .hi-lo-temp {
+        justify-content: center;
+    }
+    .secondary-stat-cards {
+        grid-template-columns: 1fr;
+    }
 }

@@ -2,7 +2,7 @@ import useWeatherData from "../hooks/WeatherData";
 import type { Location } from '../App';
 import './CurrentForecast.css';
 import { celsiusToFahrenheit, kphToMph, formatTemperature, formatWindSpeed, secondsToHrMin, determineMoonPhase } from "../utils/UnitConversions";
-import { weatherCodes } from "../utils/WeatherCodes";
+import { getWeatherCode } from "../utils/WeatherCodes";
 import type { WeatherCode } from "../utils/WeatherCodes";
 import { WiSunrise, WiMoonrise, WiSunset, WiMoonset } from 'weather-icons-react';
 
@@ -41,9 +41,7 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
     const weatherCode = currentHourIndex >= 0
         ? weatherData.hourly.weather_code?.[currentHourIndex]
         : undefined;
-    const weather: WeatherCode | undefined = weatherCode != null
-        ? weatherCodes.find(({code}) => code === weatherCode)
-        : undefined;
+    const weather: WeatherCode | undefined = getWeatherCode(weatherCode, weatherData.current.is_day);
     const WeatherIcon = weather?.icon;
 
     //take all units, pass through unit conversion helpers, round, add units designation

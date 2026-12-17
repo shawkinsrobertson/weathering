@@ -3,7 +3,6 @@ import SearchLocations from './components/SearchLocations';
 import CurrentForecast from './components/CurrentForecast';
 import useUnitPreference from './hooks/UnitPreference';
 import DailyForecast from './components/DailyForecast';
-import UnitToggle from './components/UnitToggle';
 import { SiteHeader } from './components/SiteHeader';
 
 export type Location = {
@@ -25,10 +24,6 @@ export default function App() {
     <SiteHeader />
     <div className="top-controls">
       <SearchLocations onSelect={setSelectedLocation} />
-      <UnitToggle
-        unitPreference={unitPreference}
-        onToggle={toggleUnitPreference}
-      />
     </div>
     <CurrentForecast location={selectedLocation} unitPreference={unitPreference}/>
     <DailyForecast location={selectedLocation} unitPreference={unitPreference}/>
