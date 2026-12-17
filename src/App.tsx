@@ -17,7 +17,7 @@ export type Location = {
 
 export default function App() {
   const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
-  const { unitPreference, toggleUnitPreference } = useUnitPreference();
+  const { unitPreference } = useUnitPreference();
 
   return (
     <>
