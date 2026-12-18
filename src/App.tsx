@@ -17,11 +17,14 @@ export type Location = {
 
 export default function App() {
   const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
-  const { unitPreference } = useUnitPreference();
+  const { unitPreference, toggleUnitPreference } = useUnitPreference();
 
   return (
     <>
-    <SiteHeader />
+    <SiteHeader
+      unitPreference={unitPreference}
+      onToggle={toggleUnitPreference}
+    />
     <div className="top-controls">
       <SearchLocations onSelect={setSelectedLocation} />
     </div>
