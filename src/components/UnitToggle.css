@@ -13,7 +13,7 @@
     color: inherit;
 }
 
-.unit-toggle span {
+.unit-toggle > span {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -23,8 +23,12 @@
     border-radius: 0.35rem;
 }
 
+.unit-toggle-short {
+    display: none;
+}
+
 .unit-toggle span.active {
-    background: #ccc;
+    background: var(--accent);
     color: var(--bg);
 }
 
@@ -33,8 +37,16 @@
     outline-offset: 2px;
 }
 
-/* @media (max-width: 600px) {
+@media (max-width: 600px) {
     .unit-toggle {
-        margin-left: auto;
+        min-width: 80px;
     }
-} */
+
+    .unit-toggle-full {
+        display: none;
+    }
+
+    .unit-toggle-short {
+        display: inline;
+    }
+}

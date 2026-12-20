@@ -5,10 +5,12 @@
     align-items: center;
 }
 
+.wordmark {
+    line-height: 1;
+}
+
 @media (max-width:600px) {
-    .site-header {
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.5rem;
+    .site-header > h1 {
+        transform: scale(0.75);
     }
 }

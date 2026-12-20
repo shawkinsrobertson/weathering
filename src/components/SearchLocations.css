@@ -33,7 +33,7 @@ input {
     border-radius: 0.5rem;
     border: none;
     min-width: 100px;
-    background-color: #ccc;
+    background-color:  var(--accent);
     color: var(--bg);
 }
 
