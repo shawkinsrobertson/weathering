@@ -1,7 +1,7 @@
 import useWeatherData from "../hooks/WeatherData";
 import type { Location } from '../App';
 import './CurrentForecast.css';
-import { celsiusToFahrenheit, kphToMph, formatTemperature, formatWindSpeed, secondsToHrMin, determineMoonPhase } from "../utils/UnitConversions";
+import { formatTemperature, formatWindSpeed, secondsToHrMin, determineMoonPhase } from "../utils/UnitConversions";
 import { getWeatherCode } from "../utils/WeatherCodes";
 import type { WeatherCode } from "../utils/WeatherCodes";
 import { WiSunrise, WiMoonrise, WiSunset, WiMoonset } from 'weather-icons-react';
