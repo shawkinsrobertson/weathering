@@ -45,7 +45,9 @@ main {
 .weather-detail {
     display: flex;
     flex-direction: column;
-    gap: 0.05rem;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
 }
 
 .main-weather-icon {
