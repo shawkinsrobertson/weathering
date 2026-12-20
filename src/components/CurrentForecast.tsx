@@ -47,8 +47,8 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
     //take all units, pass through unit conversion helpers, round, add units designation
     //temp, feels like
     const currentTemp = (unitPreference: "metric" | "imperial") => {
-        const temp = unitPreference === "imperial" ? celsiusToFahrenheit(weatherData.current.temperature_2m) : weatherData.current.temperature_2m;
-        const feelsLike = unitPreference === "imperial" ? celsiusToFahrenheit(weatherData.current.apparent_temperature) : weatherData.current.apparent_temperature;
+        const temp =  weatherData.current.temperature_2m;
+        const feelsLike =  weatherData.current.apparent_temperature;
         const formattedTemp = formatTemperature(temp, unitPreference);
         const formattedFeelsLike = formatTemperature(feelsLike, unitPreference);
         const tempAndFeelsLike = {
@@ -60,8 +60,8 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
 
     // wind speed, gusts
     const currentWind = (unitPreference: "metric" | "imperial") => {
-        const windSpeed = unitPreference === "imperial" ? kphToMph(weatherData.current.wind_speed_10m) : weatherData.current.wind_speed_10m;
-        const windGusts = unitPreference === "imperial" ? kphToMph(weatherData.current.wind_gusts_10m) : weatherData.current.wind_gusts_10m;
+        const windSpeed = weatherData.current.wind_speed_10m;
+        const windGusts = weatherData.current.wind_gusts_10m;
         const formattedWindSpeed = formatWindSpeed(windSpeed, unitPreference);
         const formattedWindGusts = formatWindSpeed(windGusts, unitPreference);
         const windAndGusts = {
