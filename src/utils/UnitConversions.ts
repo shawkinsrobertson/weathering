@@ -14,26 +14,21 @@ export function secondsToHrMin(day: number | undefined, seconds?: Float32Array |
     return `${hours}h ${minutes}m`;
 }
 
-export function determineMoonPhase(yesterday: number, today: number): string {
-    let transition;
-    let otherPhase;
-    if(yesterday === undefined || today === undefined) return 'N/A';
-    if(today === 0) return `new`;
-    if(today === 1) return `full`;
-    if(today === 0.25) return 'first quarter';
-    if(today === 0.75) return 'last quarter';
-    if(today < 0.25 && today > 0) {
-        otherPhase = 'crescent';
-    } else if(today > 0.5 && today < 1) {
-        otherPhase = 'gibbeous';
-    };
+export function determineMoonPhase(phase: number): string {
+    if (!Number.isFinite(phase) || phase < 0 || phase > 1) return 'N/A';
 
-    if(yesterday < today) {
-        transition = 'waxing';
-    } else {
-        transition = 'waning'
-    };
-    return `${transition} ${otherPhase}`;
+    const phaseNames = [
+        'new',
+        'waxing crescent',
+        'first quarter',
+        'waxing gibbous',
+        'full',
+        'waning gibbous',
+        'last quarter',
+        'waning crescent',
+    ];
+    const phaseIndex = Math.floor((phase % 1) * phaseNames.length + 0.5) % phaseNames.length;
+    return phaseNames[phaseIndex];
 }
 
 export function mmToInches(mm: number): number {

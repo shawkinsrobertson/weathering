@@ -19,14 +19,9 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
 
     const today: number | undefined = 0;
     const daylightString = secondsToHrMin(today, weatherData?.daily.daylight_duration);
-    const moonPhaseYesterday: number | undefined =
-  today !== undefined
-    ? weatherData?.daily.moon_phase?.[today]
-    : undefined;
-    const moonPhaseToday: number | undefined =
-  today !== undefined
-    ? weatherData?.daily.moon_phase?.[today]
-    : undefined;
+    const moonPhase: number | undefined = today !== undefined
+        ? weatherData?.daily.moon_phase?.[today]
+        : undefined;
     if(!location) return <p>Search for a location</p>;
     if(loading) return <p>Loading...</p>; //consider returning skeleton
     if(error) return <p>Trouble loading the forecast: {error.message}</p>;
@@ -161,7 +156,7 @@ export default function CurrentForecast({ location, unitPreference }: Props) {
                         <WiMoonset size={30} color='#ccc' />
                     </div>
                 </div>
-                    <p className='moon-phase'>{moonPhaseYesterday !== undefined && moonPhaseToday !== undefined ? determineMoonPhase(moonPhaseYesterday, moonPhaseToday) : 'N/A'}</p>
+                    <p className='moon-phase'>{moonPhase !== undefined ? determineMoonPhase(moonPhase) : 'N/A'}</p>
             </div>
             </div>
         </section>
