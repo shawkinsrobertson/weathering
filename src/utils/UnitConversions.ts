@@ -18,14 +18,14 @@ export function determineMoonPhase(phase: number): string {
     if (!Number.isFinite(phase) || phase < 0 || phase > 1) return 'N/A';
 
     const phaseNames = [
-        'new',
-        'waxing crescent',
-        'first quarter',
-        'waxing gibbous',
-        'full',
-        'waning gibbous',
-        'last quarter',
-        'waning crescent',
+        'New',
+        'Waxing Crescent',
+        'First Quarter',
+        'Waxing Gibbous',
+        'Full',
+        'Waning Gibbous',
+        'Last Quarter',
+        'Waning Crescent',
     ];
     const phaseIndex = Math.floor((phase % 1) * phaseNames.length + 0.5) % phaseNames.length;
     return phaseNames[phaseIndex];
